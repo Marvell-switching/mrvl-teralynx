@@ -125,6 +125,8 @@ static inline char *vec2str(int vector)
             return "pic";
         case MSIX_VECTOR_TSENE:
             return "tsene";
+        case MSIX_VECTOR_DFX:
+            return "dfx";
         default:
             return "unk";
     }
