@@ -137,7 +137,8 @@ typedef struct {
 #define MSIX_VECTOR_RX_MCU0 7              /* RX ring MCU0 */
 #define MSIX_VECTOR_RX_MCU1 8              /* RX ring MCU1 */
 #define MSIX_VECTOR_TSENE   9              /* TSENE temperature change interrupt */
-#define NUM_MSIX_VECS      10
+#define MSIX_VECTOR_DFX    11              /* DFX interrupts */
+#define NUM_MSIX_VECS      12
 
 typedef struct {
     inno_ioctl_hdr_t hdr;

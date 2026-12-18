@@ -5164,7 +5164,7 @@ inno_override_flow_control(inno_device_t  *idev , int enable)
     } else if(idev->device_id == MRVL_TL10_PCI_DEVICE_ID) {
         isn_read_pen(idev, 0, 0x10000a80, 5, 65, &cpu_fc, 1);
     } else if(idev->device_id == MRVL_T100_PCI_DEVICE_ID) {
-                /*isn_read_pen(idev, 0, 0x10000a80, 5, 65, &cpu_fc, 1);*/
+        isn_read_pen(idev, 0, 0x00000880, 5, 65, &cpu_fc, 1);
     } else {
 
         ipd_err("Unknown Marvell device\n");
@@ -5184,8 +5184,8 @@ inno_override_flow_control(inno_device_t  *idev , int enable)
         isn_write_pen(idev, 0, 0x10000a80, 5, 65, &cpu_fc, 1);
         isn_read_pen(idev, 0, 0x10000a80, 5, 65, &cpu_fc, 1);
     } else if(idev->device_id == MRVL_T100_PCI_DEVICE_ID) {
-                /* isn_write_pen(idev, 0, 0x10000a80, 5, 65, &cpu_fc, 1);
-           isn_read_pen(idev, 0, 0x10000a80, 5, 65, &cpu_fc, 1);*/
+        isn_write_pen(idev, 0, 0x00000880, 5, 65, &cpu_fc, 1);
+        isn_read_pen(idev, 0, 0x00000880, 5, 65, &cpu_fc, 1);
     } else {
 
         ipd_err("Unknown Marvell device\n");
@@ -5633,7 +5633,6 @@ inno_hw_init (inno_device_t *idev)
         ipd_err("Invalid device: 0x%x\n", idev->device_id);
     }
     ipd_debug("Intr-type status!!: %s\n", inno_intrtype_status2str(idev->intr_type));
-    inno_override_flow_control(idev, 0);
     idev->hw_init_done = 1;
     idev->dev_opened_before = 1;
     return 0;
